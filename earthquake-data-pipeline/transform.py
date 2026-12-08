@@ -1,5 +1,3 @@
-# transform.py
-# Step 2 of the ETL: turn the raw JSON into a clean, validated table.
 
 import json
 
@@ -21,12 +19,12 @@ def make_dataframe(data):
     rows = []
     for feature in data["features"]:
         props = feature["properties"]
-        lon, lat, depth = feature["geometry"]["coordinates"]   # GeoJSON order is lon, lat, depth
+        lon, lat, depth = feature["geometry"]["coordinates"]  
         rows.append({
             "id": feature["id"],
             "place": props["place"],
             "magnitude": props["mag"],
-            "time": props["time"],            # milliseconds since 1970
+            "time": props["time"],           
             "tsunami": props["tsunami"],
             "longitude": lon,
             "latitude": lat,
@@ -41,11 +39,9 @@ def clean_data(df):
     df = df.drop_duplicates(subset="id")
     df = df.dropna(subset=["place", "magnitude", "depth_km", "time"]).copy()
 
-    df["time"] = pd.to_datetime(df["time"], unit="ms")    # UTC
+    df["time"] = pd.to_datetime(df["time"], unit="ms")   
     df["date"] = df["time"].dt.date
 
-    # "10 km N of Ridgecrest, CA" -> "CA". Places with no comma
-    # (like "Fiji region") just keep the whole text.
     df["region"] = df["place"].str.split(",").str[-1].str.strip()
 
     print("Rows after cleaning: ", len(df))
