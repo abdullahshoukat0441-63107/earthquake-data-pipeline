@@ -1,6 +1,3 @@
-# eda.py
-# Exploratory data analysis: read the clean CSV, print what stands out,
-# and save one chart for each question I wanted to answer.
 
 import os
 
@@ -38,7 +35,6 @@ def save(name):
 
 
 def magnitude_chart(df):
-    # Q1: how big are most earthquakes?
     plt.figure(figsize=(8, 5))
     sns.histplot(df["magnitude"], bins=30, color=BLUE)
     plt.title("Most earthquakes are small")
@@ -48,7 +44,6 @@ def magnitude_chart(df):
 
 
 def region_chart(df):
-    # Q2: where do they happen the most?
     top = df["region"].value_counts().head(10)
     plt.figure(figsize=(8, 5))
     sns.barplot(x=top.values, y=top.index, color=BLUE)
@@ -59,7 +54,6 @@ def region_chart(df):
 
 
 def time_chart(df):
-    # Q3: is the daily count steady?
     per_day = df.groupby("date").size()
     plt.figure(figsize=(10, 5))
     per_day.plot(kind="line", color=BLUE, marker="o", markersize=3)
@@ -71,7 +65,6 @@ def time_chart(df):
 
 
 def depth_chart(df):
-    # Q4: do deeper earthquakes hit harder?
     plt.figure(figsize=(8, 5))
     sns.scatterplot(data=df, x="depth_km", y="magnitude", alpha=0.4, color=BLUE)
     plt.title("Depth vs magnitude")
@@ -81,7 +74,6 @@ def depth_chart(df):
 
 
 def tsunami_chart(df):
-    # Q5: how many came with a tsunami warning?
     counts = df["tsunami"].map({0: "No warning", 1: "Tsunami warning"}).value_counts()
     print("\nTsunami warnings:")
     print(counts.to_string())
