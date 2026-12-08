@@ -128,7 +128,3 @@ Ihab Ali.
 Muhammad Ahmed.
 Zain fiaz.
 Muhammad Abdullah  Shoukat.
-
-## Acknowledgements
-
-Earthquake data provided by the [U.S. Geological Survey (USGS)](https://earthquake.usgs.gov/).
