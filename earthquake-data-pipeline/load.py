@@ -1,6 +1,3 @@
-# load.py
-# Step 3 of the ETL: save the clean data.
-# It goes to a CSV (for the EDA) and to a small JSON file (for the web app).
 
 import json
 import os
@@ -18,7 +15,6 @@ def save_csv(df):
 
 
 def save_for_web(df):
-    # The browser wants time as a number of milliseconds, so convert it here.
     web = df[["id", "place", "region", "magnitude", "depth_km",
               "latitude", "longitude", "time", "tsunami"]].copy()
     web["time"] = pd.to_datetime(web["time"]).dt.tz_localize("UTC").map(
