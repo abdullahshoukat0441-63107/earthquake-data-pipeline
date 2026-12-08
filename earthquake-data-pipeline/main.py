@@ -1,4 +1,3 @@
-# main.py
 # Run this one file and the whole pipeline goes: extract -> transform -> load -> EDA.
 
 from eda import run_eda
