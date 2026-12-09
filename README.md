@@ -13,7 +13,7 @@ A Python project that collects a month of worldwide earthquake data from the USG
 - Creates 5 charts with **matplotlib** and **seaborn**
 - Includes a web dashboard with charts, a world map and a table of the strongest earthquakes
 
-## How it work
+## How it works
 
 ```
 USGS API --> extract.py --> transform.py --> load.py --> eda.py
