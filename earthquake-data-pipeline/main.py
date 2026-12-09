@@ -6,16 +6,16 @@ from transform import transform
 
 
 def main():
-    print("== Step 1: extract ==")
+    print("Step 1: extract \n ")
     extract()
 
-    print("\n== Step 2: transform ==")
+    print(" Step 2: transform \n ")
     clean_df = transform()
 
-    print("\n== Step 3: load ==")
+    print("Step 3: load \n")
     load(clean_df)
 
-    print("\n== Step 4: EDA ==")
+    print("Step 4: EDA \n")
     run_eda()
 
     print("\nDone. Open web/index.html through a local server to see the dashboard.")
