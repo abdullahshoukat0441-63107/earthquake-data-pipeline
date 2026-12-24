@@ -125,6 +125,6 @@ Python, Requests, Pandas, Pydantic, Matplotlib, Seaborn, HTML, CSS, JavaScript, 
 ## Authors
 
 Ihab Ali.
-Muhammad Ahmed.
+Muhammad Ahmad.
 Zain Fiaz.
 Muhammad Abdullah Shoukat.
