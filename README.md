@@ -126,5 +126,5 @@ Python, Requests, Pandas, Pydantic, Matplotlib, Seaborn, HTML, CSS, JavaScript, 
 
 Ihab Ali.
 Muhammad Ahmed.
-Zain fiaz.
+Zain Fiaz.
 Muhammad Abdullah Shoukat.
