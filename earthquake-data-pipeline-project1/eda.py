@@ -7,15 +7,13 @@ from config import CHARTS_FOLDER, CLEAN_CSV_FILE
 sns.set_theme(style="whitegrid", context="notebook")
 BLUE = "#3f86a8"
 
-
 def load_clean_data():
     df = pd.read_csv(CLEAN_CSV_FILE)
     df["time"] = pd.to_datetime(df["time"])
     return df
 
-
 def print_summary(df):
-    print("\n--- Quick summary ---")
+    print("\nQuick summary")
     print("Earthquakes:", len(df))
     print(df[["magnitude", "depth_km"]].describe().round(2))
 
@@ -24,13 +22,11 @@ def print_summary(df):
     print(f"Share below magnitude 3: {(df['magnitude'] < 3).mean():.0%}")
     print(f"Correlation of depth and magnitude: {df['depth_km'].corr(df['magnitude']):.2f}")
 
-
 def save(name):
     plt.tight_layout()
     plt.savefig(f"{CHARTS_FOLDER}/{name}", dpi=150)
     plt.close()
 
-#Magnitudes of Earthquakes
 def magnitude_chart(df):
     plt.figure(figsize=(8, 5))
     sns.histplot(df["magnitude"], bins=30, color=BLUE)
@@ -39,7 +35,6 @@ def magnitude_chart(df):
     plt.ylabel("Number of earthquakes")
     save("1_magnitude_distribution.png")
 
-#locations of Earthquakes
 def region_chart(df):
     top = df["region"].value_counts().head(10)
     plt.figure(figsize=(8, 5))
@@ -49,7 +44,6 @@ def region_chart(df):
     plt.ylabel("")
     save("2_top_regions.png")
 
-#Daily Earthquakes
 def time_chart(df):
     per_day = df.groupby("date").size()
     plt.figure(figsize=(10, 5))
@@ -60,7 +54,6 @@ def time_chart(df):
     plt.xticks(rotation=45)
     save("3_earthquakes_per_day.png")
 
-#Deapth of Earthquake
 def depth_chart(df):
     plt.figure(figsize=(8, 5))
     sns.scatterplot(data=df, x="depth_km", y="magnitude", alpha=0.4, color=BLUE)
@@ -69,12 +62,10 @@ def depth_chart(df):
     plt.ylabel("Magnitude")
     save("4_depth_vs_magnitude.png")
 
-#Tsunami
 def tsunami_chart(df):
     counts = df["tsunami"].map({0: "No warning", 1: "Tsunami warning"}).value_counts()
     print("\nTsunami warnings:")
     print(counts.to_string())
-
     plt.figure(figsize=(6, 5))
     ax = sns.barplot(x=counts.index, y=counts.values, color=BLUE)
     ax.bar_label(ax.containers[0])
@@ -83,20 +74,16 @@ def tsunami_chart(df):
     plt.ylabel("Number of earthquakes")
     save("5_tsunami_events.png")
 
-
 def run_eda():
     os.makedirs(CHARTS_FOLDER, exist_ok=True)
     df = load_clean_data()
-
     print_summary(df)
     magnitude_chart(df)
     region_chart(df)
     time_chart(df)
     depth_chart(df)
     tsunami_chart(df)
-
     print("\nCharts saved in", CHARTS_FOLDER)
-
 
 if __name__ == "__main__":
     run_eda()
