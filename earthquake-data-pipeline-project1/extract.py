@@ -6,16 +6,14 @@ from config import API_URL, DATA_FOLDER, RAW_JSON_FILE
 def get_data_from_api():
     print("Asking the USGS API for the last 30 days of earthquakes...")
     response = requests.get(API_URL, timeout=30)
-    response.raise_for_status()   # stop here if the site returned an error
+    response.raise_for_status()  
     return response.json()
-
 
 def save_raw_json(data):
     os.makedirs(DATA_FOLDER, exist_ok=True)
     with open(RAW_JSON_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f)
     print("Saved raw JSON to", RAW_JSON_FILE)
-
 
 def extract():
     data = get_data_from_api()
